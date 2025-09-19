@@ -38,11 +38,9 @@ public class ApiKeyAuthFilterDb extends OncePerRequestFilter {
             String token = authHeader.substring(7); // Quitar "Bearer "
             
             if (tokenService.isValidToken(token)) {
-                logger.info("Authorized request to {}", request.getRequestURI());
-                
+                logger.info("Authorized request to {}", request.getRequestURI());                
                 // Creamos una autenticación válida
-                var authentication = new UsernamePasswordAuthenticationToken(
-                    "api-client", null, List.of(new SimpleGrantedAuthority("ROLE_USER")));
+                var authentication = new UsernamePasswordAuthenticationToken("api-client", null, List.of(new SimpleGrantedAuthority("ROLE_USER"), new SimpleGrantedAuthority("ROLE_ADMIN")));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             } else {
                 logger.warn("Unauthorized request to {} - Invalid token", request.getRequestURI());                
